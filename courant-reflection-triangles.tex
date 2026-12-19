@@ -1,0 +1,743 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,tikz}
+\definecolor{accent}{RGB}{36,71,93}
+\definecolor{tint}{RGB}{225,236,243}
+\usepackage[colorlinks,allcolors=accent]{hyperref}
+\hypersetup{pdfauthor={Daniel Duncan},pdftitle={Courant-sharp eigenvalues on reflection triangles}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\title{\textcolor{accent}{Courant-sharp eigenvalues on reflection triangles}}
+\author{Daniel Duncan\\[2pt]\normalsize Independent Researcher\\
+\normalsize\href{mailto:authordanielduncan@gmail.com}{authordanielduncan@gmail.com}}
+\date{19 December 2026\\[4pt]\small\doi{10.5281/zenodo.25402775}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bisect an equilateral triangle and put a Dirichlet or a Neumann
+condition on the cut. In three of the four resulting problems the
+third eigenvalue is Courant-sharp. I give the complete lists for
+all twelve Euclidean reflection triangles with compatible boundary
+conditions, up to similarity. On the Neumann equilateral triangle
+the sharp indices are $1,2,4$. The proof uses the area of a nodal
+domain to bound the number of domains that can escape a sign
+calculation. A single mesh of order 48 suffices for 136 exclusions,
+including those at multiple eigenvalues.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Nodal domains, Courant-sharp eigenvalues, reflection triangles, mixed boundary conditions.
+
+\section{Introduction}
+Give the legs of a right isosceles triangle Neumann conditions and
+the hypotenuse a Dirichlet condition. The fourth eigenvalue is
+Courant-sharp. Interchange the two conditions and it is the third
+that is sharp. Neither list goes any further.
+
+Number the eigenvalues of $-\Delta$ from one with multiplicity,
+including zero when it occurs. Write $n(\lambda)$ for the first
+index of a level. A real eigenfunction has at most $n(\lambda)$
+nodal domains, the components of its nonzero set in the open
+triangle. The level is Courant-sharp if some eigenfunction attains
+the bound.
+
+Write D for odd reflection and N for even reflection. At an angle
+$\pi/m$ the product of the two reflections has order $m$, so the
+letters must agree for odd $m$. These are all the restrictions by the
+reflection group presentation. The Euclidean triples of orders are
+$(3,3,3),(2,3,6),(2,4,4)$, by the angle sum.
+
+To exclude a multiple eigenvalue one must allow its nodal lines
+to change partners. At one of the levels below, a choice of two
+coefficients gives a zero of order nine in a side trace. It
+would be awkward to count domains by deciding how the nodal
+lines leave every such point.
+
+I use two consequences of the eigenvalue instead. It limits the
+number of intervals of strict sign on a side, and it sets a lower
+limit on the area of a domain once we know which sides the
+domain uses. The first comparison leaves a finite list. For a
+level on the list I find pieces of domains and ask how much
+room remains for domains that I have missed.
+
+\newpage
+
+\begin{theorem}
+For every compatible choice, the complete list of sharp indices is
+given in the table. On a half-equilateral triangle the first letter applies
+to both the short leg and the hypotenuse and the second to the long
+leg. On $0<y<x<\pi$ read the sides in order $y=0,x=\pi,x=y$.
+Interchanging the legs gives an equivalent problem.
+\end{theorem}
+\begin{center}
+\begin{tabular}{lll@{\qquad}ll}
+\toprule
+Triangle & Walls & Indices & Walls & Indices\\
+\midrule
+Equilateral & N & $1,2,4$ & D & $1,2,4$\\
+Half-equilateral & NN & $1,2,3$ & ND & $1,2,3$\\
+& DN & $1,2,3$ & DD & $1,2$\\
+Right isosceles & DDD & $1,2$ & DDN & $1,2,3$\\
+& NND & $1,2,4$ & DND & $1,2$\\
+& DNN & $1,2,3,6$ & NNN & $1,2,3,4,6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+B\'erard and Helffer treated the three Dirichlet triangles
+\cite[Theorems 1.2, 10.2 and 10.3]{BH}. Band, Bersudsky and Fajman
+classified the Neumann right isosceles triangle
+\cite[Theorem 1.1]{BBF}. I include these four cases in the calculation.
+The other eight consist of two Neumann problems and six mixed problems.
+B\'erard and Helffer give the spectra of all four half-equilateral
+problems \cite[Section 2.3.2]{ECPtwo}. Their counterexample to the
+extended Courant property on the Neumann equilateral triangle
+adds a constant to an eigenfunction \cite[Proposition 3.1]{ECP}.
+Here each combination stays within a single eigenspace.
+
+\section{Fourier coordinates}
+All three triangles will be drawn on the same grid $0<v<u<1$.
+The grid gives fractions of the area. The metric, needed for
+the eigenvalues, changes from one drawing to the next.
+
+\subsection*{The equilateral triangle} For the equilateral
+triangle project $(u,v,0)$ orthogonally onto the plane of zero sum.
+Write $x$ for the result. The side reflections permute coordinates
+and reflect across $x_1-x_3=1$. Composing the last reflection with
+the transposition gives translation by $(1,0,-1)$. Its permutations
+generate the zero-sum integer lattice. Fourier expansion on this
+torus, followed by symmetrization or alternation, is complete by
+reflection. The alternating sum vanishes for repeated coordinates.
+These are B\'erard's two orbit sums \cite[Propositions 9 and 12]{Ber}.
+For the equilateral triangle see B\'erard and Helffer
+\cite[Proposition 4.1]{BH}, \cite[Proposition A.1]{ECP}.
+
+The dual lattice consists of centred integer triples. Up to
+permutation and negation take
+\[
+ w=(2a+b,b-a,-a-2b)/3,\qquad a\ge b\ge0 .
+\]
+Require $b>0$ in the Dirichlet case. Set $N=a^2+ab+b^2$.
+The eigenvalue is $4\pi^2|w|^2=8\pi^2N/3$. The consecutive differences of $w$ are $a,b$. Negating the
+weight and putting it back in decreasing order interchanges the
+two differences. Thus $a>b$ represents two conjugate orbits and
+gives two real modes. For $a=b$ we get one. Divide each alternant by
+the first one, of weight $\rho=(1,0,-1)$, which has constant phase
+and no interior zero. In the Neumann case keep the distinct orbit
+sum. Take real and imaginary parts of these functions.
+
+Here is the exact division used below. Write $A_w$ for the alternant
+and $m_\mu$ for the distinct orbit sum. Expanding the product gives
+\[
+ A_\rho m_{w-\rho}=\sum_{z\in W(w-\rho)} A_{\rho+z}.
+\]
+Sort each index, inserting the permutation sign and discarding ties.
+Only $z=w-\rho$ maximizes the scalar product with $\rho$. Solving
+for $A_w/A_\rho$ therefore gives a recursion on smaller squared norms.
+
+For example, at $(a,b)=(2,2)$ the orbit of $w-\rho$ consists of
+the six roots. The highest one gives $A_{2\rho}$. The two
+negative simple roots give $-A_\rho$ each and the other three
+terms have ties. Thus the quotient is the sum on the six roots
+plus two. We shall use this particular quotient in Section 4.
+
+\subsection*{The cut along the median}
+
+For a half triangle replace the projected triple by $(u,v/2,0)$
+before centring. Its median $v=u$ acts by negation up to a permutation.
+Retain the real part for an even median and the imaginary part for
+an odd one, dropping diagonal pairs in the latter case. For an odd
+median divide also by $\sin(\pi(u-v)/3)>0$. Pairing the reflected
+terms uses
+$\sin(jt)/\sin t=\sum_{l=1-j,\,3-j,\ldots,j-1}e^{ilt}$ for $j>0$.
+
+Here is how the extra division enters the calculation. Put
+$t=\pi(u-v)/3$. Write $(i,j,k)$ for three times a frequency
+of sum zero. Then the exchange of the first and last places pairs two terms in the
+imaginary part. Their sum is
+\[
+ \sin\frac{\pi(2iu+jv)}3+\sin\frac{\pi(2ku+jv)}3
+       =-2\cos\frac{\pi(2i+j)u}3\sin(jt).
+\]
+For $j=0$ the pair cancels. A term fixed by the exchange is
+counted once, or equivalently we can take half the paired sum
+over the whole orbit. The same calculation works after division
+by $A_\rho$, since the quotient is symmetric. Dividing by $\sin t$
+removes a zero which otherwise runs along an entire edge of the
+grid.
+
+\subsection*{The right isosceles triangle}
+
+On the right isosceles triangle use $(x,y)=\pi(u,v)$. Reflect
+across $x=y$. The square products have frequencies $p\ge q$ from
+positive integers for DD legs, positive half-integers for DN and
+nonnegative integers for NN. Use sines in the first two cases and
+cosines in the last. Take a sum under exchange for N on the diagonal
+and a difference for D, requiring $p>q$ for a difference. The
+eigenvalue is $E=p^2+q^2$. Each pair contributes one state.
+For instance when $y=0$ is D and $x=\pi$ is N, extension across
+the diagonal gives D on both zero ends of the square and N on
+both $\pi$ ends. This explains why the two frequencies are
+half-integral together, whichever letter is on the diagonal.
+
+\section{A finite list}
+Let $j$ be the first positive zero of $J_0$, $A=\pi j^2/\lambda$
+and $R=|T|/A$ for a triangle $T$ at positive eigenvalue $\lambda$.
+How much area does a domain need? Keep the eigenfunction on that
+domain and put it equal to zero elsewhere. The restriction is in
+the mixed form domain. Indeed the reflected eigenfunction is
+smooth, and a segment from an interior point of the domain to a
+point outside meets a zero. This gives the Lipschitz estimate
+across the cut. The gradient agrees with the original one on
+the domain and vanishes almost everywhere outside. Testing the
+weak equation with the restriction gives quotient $\lambda$.
+
+Say that the domain uses a side if the restriction has nonzero
+trace on an open part of it. With no used sides the restriction
+extends by zero to the plane. Faber--Krahn gives area at least
+$A$. With one used side reflect evenly in that side first. The
+area doubles and the quotient stays the same, so $A/2$ suffices
+as a lower bound. With two used sides at angle $\pi/m$ the
+reflections give $2m$ copies and the bound is $A/(2m)$. The
+copies have disjoint interiors. Their traces match on the
+internal seams and vanish on the exterior, which justifies the
+zero extension even at a corner.
+
+\paragraph{Charging the shortfall to the boundary.}
+Measure area in units of $A$. The guaranteed area drops from one
+unit to half a unit when the domain first uses a side. Allow half a
+unit for each interval of nonzero trace on a Neumann side.
+Every such interval belongs to just one domain, since nearby
+interior points have the same sign and connect along the interval.
+
+We can either count the sides separately or follow the trace
+round a corner. In the second count one interval may pay for
+two used sides. At their corner add
+\[
+ \left(1-\frac1{2m}\right)-\frac12=\frac12-\frac1{2m}.
+\]
+This pays the whole shortfall for a domain using the two sides.
+Two separate intervals already pay a full unit. A single interval
+passing through two corners pays at least as much, since each
+corner adds at least $1/4$. This deals also with a domain using
+all three sides, without an area estimate for that domain.
+
+\paragraph{Following the equilateral boundary.}
+
+For an equilateral triangle put $q_0=\max(2a+b)$,
+$r_0=\max(a+b)$ at the given level. The Neumann trace around the
+three sides unfolds to the restriction to a straight line over
+one period of three side lengths. Indeed continuing a side through
+a vertex and folding by the two incident mirrors takes the continued
+ray onto the next side. In these coordinates three side vectors
+along the line give a lattice translation. On $v=0$ the phase
+of a permuted weight $\sigma w$ is
+$2\pi(3(\sigma w)_1)u/3$, since centring does not change its
+scalar product with the weight. Thus three is a period and
+the largest possible absolute frequency on this period is
+$\max_\sigma |3(\sigma w)_1|=2a+b$, as $a\ge b$. This gives
+degree at most $q_0$ for the whole eigenspace.
+The trace cannot vanish identically since zero Cauchy data
+on an open side would force the whole function to vanish.
+
+Count the zeros on this period with multiplicity. The trace is
+a Laurent polynomial in a unit complex number. Multiplication
+by its $q_0$th power gives an ordinary polynomial of degree at
+most $2q_0$. With at least one zero on the circuit the number of
+nonzero intervals is the number of distinct zeros. The three
+corner charges sum to one. If the whole boundary is nonzero it
+belongs to one domain and that unit alone suffices.
+
+Now suppose the two outer sides of the half triangle are
+Neumann. Their path goes from one fixed point of the median
+reflection to the other. Interior zeros of the path occur twice
+on the full circuit. For an even reflection a zero at either
+fixed point has even multiplicity. Thus the closed path has
+at most $q_0$ distinct zeros. An odd reflection forces a zero at
+each fixed point and leaves at most $q_0-1$ interior zeros, or
+$q_0$ intervals. In this last case only the corner of angle
+$\pi/3$ is passed on the path.
+
+On a Neumann median, putting $v=u$ in the half coordinates
+gives integer multiples of $\pi u$, with largest absolute
+multiplier at most $r_0$. Indeed the centred triple on the median
+is $(u/2,0,-u/2)$ and the extreme difference of a weight is
+$a+b$. Replacing $u$ by $-u$ exchanges the first and last places.
+
+For NN this gives a cosine polynomial of degree at most $r_0$.
+For DN the exchange changes the sign. The trace here is the
+trace of the eigenfunction before division by the ground state.
+Put $s=\pi u$. Expanding the six terms of the alternant on
+the median gives
+\[
+ A_w(u/2,0,-u/2)=2i\big(\sin((a+b)s)-\sin(as)-\sin(bs)\big).
+\]
+For instance the ground alternant gives $2i(\sin 2s-2\sin s)$.
+Divide by $\sin s$, positive on the open median. What remains
+is a polynomial in $\cos s$ of degree at most $r_0-1$. At
+$s=0$ its value is zero, since $(a+b)-a-b=0$. This cancellation
+holds for every linear combination at the level. Geometrically,
+the three mirrors through the vertex force a zero of order at
+least three before division. The polynomial is nonzero by
+Cauchy uniqueness on the Neumann median. The root at $\cos s=1$
+leaves at most $r_0-2$ interior roots, hence at most $r_0-1$
+intervals.
+
+In NN we can count the whole circuit
+of the half. There are at most $q_0+r_0$ zeros and the corner
+charges sum to $1/4+1/3+5/12=1$.
+
+Thus the count is at most $R+B$, where
+$R=4\pi\sqrt3 N/(9j^2)$ on the full triangle and half this on the half,
+and
+\[
+\begin{array}{c|cccccc}
+ &\mathrm N&\mathrm D&\mathrm{NN}&\mathrm{ND}&\mathrm{DN}&\mathrm{DD}\\ \hline
+ B&q_0+1&0&(q_0+r_0)/2+1&q_0/2+1/3&(r_0-1)/2&0 .
+\end{array}
+\]
+
+\paragraph{Counting the right triangle a side at a time.}
+Here $R=\pi E/(2j^2)$. Put $r=\max p$, $s=\max(p+q)$.
+On a Neumann leg with integral cosine frequencies the degree
+in $\cos t$ is at most $r$. With half-integral sines divide
+by $\sin(t/2)$, positive in the open interval, to leave degree
+at most $r-1/2$. On a Neumann diagonal the product formulas give
+integer cosine frequencies up to $s$ in all cases.
+
+A polynomial of degree $l$ leaves at most $l+1$ intervals.
+Each forced endpoint root of the polynomial reduces this by one.
+For DDN both ends of the diagonal are roots. For NND each leg
+ends at the Dirichlet diagonal. In DND the free leg has one
+forced root after division, at $t=\pi$. In DNN the leg contributes
+at most $r+1/2$ intervals and the diagonal at most $s$, since
+it vanishes at the origin. Thus the allowances are
+
+\[
+\begin{array}{c|cccccc}
+ &\mathrm{DDD}&\mathrm{DDN}&\mathrm{NND}&\mathrm{DND}&\mathrm{DNN}&\mathrm{NNN}\\ \hline
+ 2B&0&s-1&2r&r-1/2&r+s+1/2&2r+s+3 .
+\end{array}
+\]
+
+\paragraph{Where to stop counting.}
+
+For the comparison one may use $2.4048255576957727686<j$
+with an error below $10^{-19}$. Arb verifies opposite signs at these
+endpoints. The series gives positivity through 1. Beyond 1 the
+squared frequency of $\sqrt t J_0(t)$ is at most $5/4$, so two zeros
+cannot precede the upper endpoint by Sturm comparison.
+
+Write $y=\sqrt N$ or $\sqrt E$. For $y\ge64$ the number of
+lower states is at least $C(y-3)^2$, with $C$ respectively
+$\pi/(3\sqrt3)$, $\pi/(6\sqrt3)$ and $\pi/8$ for the three shapes.
+Indeed count both orders for the full equilateral triangle. The
+positive quadrant in the metric $a^2+ab+b^2$ has angle $\pi/3$
+and area conversion $2/\sqrt3$. The half imposes $a\ge b$.
+Round coordinates in the sector of radius $y-3$ down and add the
+minimal shifts enforcing positivity and any strict order. For example, a half with both positivity and strict order
+requires $(\lfloor a\rfloor+2,\lfloor b\rfloor+1)$. For
+half-integral frequencies use the shift $(1/2,1/2)$, increasing
+its first entry by one for strict order. In each case the image
+is bounded coordinatewise by the original point plus the shift.
+Both norms are increasing on the nonnegative quadrant.
+The largest shifts are $(2,1)$ for the half-equilateral and for the right triangle,
+of lengths $\sqrt7,\sqrt5$. Each lattice point accounts for area at
+most one in the original parameters. The stated lower bounds exceed
+$R+2y+2\ge R+B$ at 64 and thereafter by division by $y^2$.
+Enumerating to $y=64$ and retaining $n\le R+B$, together with the
+first two levels, gives the table in Section 6.
+
+\section{Sharp examples}
+Positivity, orthogonality and Courant's bound give the first two
+indices. For the equilateral cases put $z=\sum_i e^{2\pi ix_i}$.
+The polynomial $X^3-zX^2+\bar zX-1$ recovers the unordered phases.
+Every such triple of product one has a unique ordered zero-sum lift
+of spread at most one, by shifting the largest arguments down by a
+full period until the sum is zero. Thus the closed triangle maps
+homeomorphically to the deltoid with boundary $2e^{it}+e^{-2it}$,
+where two phases agree. Its squared radius is $5+4\cos3t$, and its
+argument increases between cusps since the derivative is
+$(2-2\cos3t)/(5+4\cos3t)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.62]
+\foreach \x/\r/\lab in {0/1.73205/{Neumann, $N=3$},8/1/{Dirichlet, $N=12$}}{
+\begin{scope}[shift={(\x,0)}]
+\def\curve{plot[samples=181,domain=0:360,variable=\t] ({2*cos(\t)+cos(2*\t)},{2*sin(\t)-sin(2*\t)})}
+\fill[accent] \curve --cycle;
+\begin{scope}
+\clip \curve --cycle;
+\fill[tint] (0,0) circle (\r);
+\end{scope}
+\draw[accent,thick] \curve --cycle;
+\draw[black!55,dashed] (0,0) circle (\r);
+\node at (0,0) {$-$};
+\foreach \a in {0,120,240}{\node[text=white,inner sep=0pt,font=\scriptsize] at (\a:1.91) {$+$};}
+\node[below] at (.25,-2.86){\small\lab};
+\end{scope}}
+\end{tikzpicture}
+
+\small The fourth eigenfunction in each problem, in the $z$-plane.
+\end{center}
+
+At $N=3$ the Neumann orbit sum is $|z|^2-3$. At $N=12$ the
+Dirichlet quotient is $|z|^2-1$ by the recursion. Start at the origin and go out on a radius.
+Until the circle is reached the sign is negative. Beyond the
+circle it is positive whenever the deltoid extends that far.
+The three intervals of angles on which it does so give three
+caps. At radius one the neighbouring caps would have to pass
+through a point of tangency to join, and that point is excluded.
+Every negative point joins the origin. The even median passes
+through one cap and exchanges the other two, leaving three
+domains on the half in NN and DN.
+
+At ND energy 7 take $(a,b)=(2,1)$ with the additional sine division
+of Section 2. The quotient is positive on the segment from $(5/8,0)$
+to $(1,7/16)$, and negative at $(3/5,11/20)$ and $(19/20,3/10)$
+on opposite sides. The check in \texttt{plane.wall} takes 101 equally
+spaced samples and subtracts $1/200$ times a derivative bound in the
+unit segment parameter, summing absolute amplitudes times angular
+speeds. The endpoints of the segment lie on $v=0$ and $u=1$.
+A path between the negative points would have to cross the
+segment. We therefore have two negative domains and at least
+one positive one. The index is three.
+
+On the right triangle equal frequencies with $l$ one-dimensional
+sign intervals give $l(l+1)/2$ ordered pairs of intervals. This
+settles DDN at 8, DNN at $9/2,25/2$ and NNN at 2 and 8. At NND
+energy 9 and NNN energy 4 use $\cos(kx)\mp\cos(ky)$ with $k=3,2$
+respectively. In coordinates $U=(x+y)/\pi,V=(x-y)/\pi$ we have
+$0<V<1$, $V<U<2-V$. The difference factors into sines of
+$3\pi U/2,3\pi V/2$ and the sum into cosines of $\pi U,\pi V$.
+In each case the first horizontal strip has three regions and
+the second has one.
+
+\section{Bounding all real combinations}
+For the right triangle divide symmetric sine products by
+$\sin x\sin y$ or $\sin(x/2)\sin(y/2)$ for integer or half-integer
+sines. Keep symmetric cosine products. For differences divide by the
+first alternating mode. The recursion in Section 2 applies to signed
+permutations with determinant sign for the sine determinants, with
+$\rho=(2,1)$ or $(3/2,1/2)$. For the cosine determinant use even sign
+changes, $\rho=(1,0)$, and add the two choices of sign of $q$.
+Expansion gives the determinant of cosines up to scale. Each removed
+factor has constant sign in the interior.
+
+For NND it is worth checking why the norm decreases.
+The $D_2$ orbit of $w-\rho=(p-1,\pm q)$ consists of this
+vector, its interchange and their negatives, with repetitions
+removed. If $p-1>q$ the first coordinate is largest only at
+$w-\rho$. If $p-1=q>0$ only two opposite vectors remain,
+and at $p=1,q=0$ there is just the zero vector. In each case
+the maximum is unique. Since $\rho=(1,0)$, every other
+$z$ in the orbit gives $|\rho+z|^2<|w|^2$.
+
+The eigenvalue has already fixed the least area a nodal domain
+can occupy. This is a considerable convenience. If a sign calculation
+leaves a small patch undecided, one can sometimes decide exactly how
+many domains will fit in the patch. The most useful answer is zero.
+
+Every remaining level has real dimension one or two by enumeration.
+Use one coefficient 1 for the simple levels. In dimension two the
+four boxes are
+\[
+ (1,t),\ (t,1),\qquad -1\le t\le0\quad\hbox{or}\quad0\le t\le1 .
+\]
+Divide by a coefficient of largest modulus to cover every nonzero
+function. Write $f$ for the resulting trigonometric polynomial.
+
+Take the grid of step $1/48$ in $(u,v)$. Keep cells with lower
+indices $i\ge j$, of weights two for $i>j$ and one for $i=j$.
+Their weights sum to $48^2$. The following tests are made on the
+full closed squares, even along the diagonal. In angles
+$2\pi(u,v)/D$ use $D=3,6,4$ for the three shapes and set
+$P=48D$, $\eta=5/P^2$. For any twice differentiable $G$,
+\[
+ \sup G\le \max_{\rm corners}G+
+ \eta\sum_{i=1}^2\max(0,\sup(-\partial_{ii}G)).
+\]
+Linear interpolation in one variable has the one-sided error
+constant $(2\pi/P)^2/8<\eta$. Telescope the two interpolations,
+which preserve inequalities. Apply the same bound to each
+$-\partial_{ii}G$. The total fourth-order allowance is at most
+$\eta^2\sum_k |a_k||k|^4$, where $a_k$ are the Fourier amplitudes
+of the function $G$ being tested, bounded over the box. Test
+both signs of $f$ and of its two angular derivatives. For
+$G=\pm\partial_m f$ the absolute amplitudes include $|k_m|$.
+
+How can two values of $t$ suffice for a whole interval?
+At a fixed corner both $G$ and $-\partial_{ii}G$ are affine
+in $t$. Each upper bound can therefore use the larger of
+the two endpoint values. The absolute value of an affine
+Fourier amplitude is convex, so its maximum also occurs at
+an endpoint. Different terms may choose different endpoints.
+This can only increase the upper bound.
+
+The implementation reduces every phase modulo $P$. It proves with
+Arb that each integer sine or cosine entry differs from $2^{24}$
+times the exact value by less than one. Integer dot products
+therefore cost at most the sum of absolute multipliers in table
+units. Round both nonnegative corrections and the remainder
+up and require a strict sign. Integer size checks precede the array operations.
+
+\paragraph{What an undecided cell can hide.}
+Two adjacent cells may both be undecided for quite different
+reasons. A zero can run through one of them for every member of
+the box. In the other the function may be of one strict sign
+for one coefficient and of the opposite sign for another.
+I use the same rule in both cases.
+
+Join equally signed cells across edges. Keep all components above
+a chosen weight threshold. At most $K$ domains meet the $K$ kept
+components. To find where other domains could lie, give a cell one
+mark for each sign for which every point of that sign can reach a
+kept component without losing its sign. Initially both marks hold
+in each kept cell. For its own sign the point is already where
+we want it. For the other sign there is no point to test. With a certified positive derivative, positive
+points can move forward and negative points backward into a marked
+neighbour. Reverse this for a negative derivative. Transfer the mark
+only when that neighbour exists.
+
+There is a small point about grid lines. Moving left from the
+cell $(j+1,j)$ with $v=(j+1)/48$ would reach the diagonal. First
+move the starting point slightly into the interior of its
+square, within a ball of strict sign in the open triangle.
+Now a move to the left requires $i>j$, so at the crossing
+$u=i/48\ge(j+1)/48>v$. The upward move is symmetric, and the
+other two moves increase $u-v$. Thus the crossing is interior.
+The derivative test holds up to the edge, so the sign persists
+through the crossing and a little beyond. After one pass we can use the new marks in the next pass.
+I make twelve passes. Stopping sooner can leave more area to
+charge, but cannot lose a domain.
+
+Every missed domain lies in a single edge-connected cluster of cells
+lacking at least one mark, since a path in an open sign domain can be perturbed to avoid
+grid vertices. Indeed, fix the coefficients anywhere in the
+box. A point of a missed domain cannot lie in a cell with its
+sign marked. In particular the path uses only the indicated
+cells. We may charge their combined area even when most of it
+actually belongs to domains already counted.
+For a cluster of weight $v$ add $\lfloor gRv/48^2\rfloor$ to $K$.
+Here $g=1,2,2m$ according as the cluster meets zero, one or two
+Neumann sides at angle $\pi/m$. A side is flagged by $j=0$, $i=47$
+or $i=j$ for the lower, upper or diagonal side. Using more possible
+contacts can only increase this estimate.
+
+For all three sides use instead $g=w(1+1/(2e))$, with $w=6,12,8$
+and $e=N,N,E$. To see this, reflect the restriction to the translation
+torus with $w$ copies. Multiply it on a fundamental parallelogram by
+$\sin(\pi t_1)\sin(\pi t_2)$ in unit lattice coordinates. Average the
+energy and squared norm over translations of the parallelogram.
+The terms with a derivative of the restriction and a derivative
+of the cutoff average to zero by periodicity. The mixed term
+between the two cutoff derivatives integrates to zero since
+$\int_0^1\sin(\pi t)\cos(\pi t)\dd t=0$. Dividing the mean
+energy by the mean squared norm now gives the original quotient
+plus the quotient of the cutoff. For some translate of positive
+norm the quotient therefore increases
+by at most $\pi^2$ times the sum of squared dual basis lengths,
+$4/3$ on the equilateral lattice and $1/(2\pi^2)$ on the square
+of side $2\pi$. Apply Faber--Krahn on the cut cell. The support
+has area $w$ times the original domain area, giving the stated factor.
+
+\section{Reproduction}
+From the ancillary directory run \texttt{python -B verify.py} with \texttt{plane.py} and
+\texttt{roots.py} beside it, using Python with NumPy, SciPy and
+python-flint and assertions enabled. No stored spectral or spatial
+data are inputs. The checker tries thresholds zero, three and
+$\lfloor48^2/(6g_*R)\rfloor$, where $g_*$ is the all-side factor
+above in the pure Neumann cases and $1+1/(2e)$ otherwise. It can
+stop at the first strict exclusion. The following counts specify
+the calculation.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Problem & Levels & Sharp & Excluded & Boxes\\
+\midrule
+Equilateral N &13&3&10&37\\
+Equilateral D &6&3&3&9\\
+Half NN &26&3&23&29\\
+Half ND &21&3&18&21\\
+Half DN &11&3&8&8\\
+Half DD &9&2&7&7\\
+\midrule
+Right DDD &9&2&7&7\\
+Right DDN &10&3&7&10\\
+Right NND &15&3&12&15\\
+Right DND &12&2&10&16\\
+Right DNN &16&4&12&18\\
+Right NNN &24&5&19&25\\
+\midrule
+Total &172&36&136&202\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Adding \texttt{-{}-list} prints, for each level, its
+code, energy, first index, bound and boxes. The full equilateral codes
+are EQ and ED. For instance the four boxes at half-equilateral ND
+energy 49 all give at most 15 against first index 16. A missed
+domain is charged by area even if the eigenfunction has a multiple
+zero. No claim about constancy of nodal topology across a box enters
+the argument.
+
+For clarity, Courant's bound used here is the first-index bound even
+at a multiple eigenvalue. If there were more domains than that index,
+a nonzero linear combination of restrictions to all but one could
+be made orthogonal to every lower state. Its Rayleigh quotient equals
+the eigenvalue, so it would itself be an eigenfunction vanishing on
+an open set. Unique continuation rules this out. For each of the
+136 excluded levels the computed upper bound is strictly below
+the first index. Together with the examples of Section 4 this
+completes the proof.
+
+\section{What joins across a cut}
+Some of the exclusions admit more precise counts. I give them
+separately since the sign calculation above uses no rule about
+how a zero has to continue through a vertex.
+
+\paragraph{Subdividing the equilateral triangle.}
+At Neumann energies $3k^2$ for $k=2,3$ the level is simple.
+Divide each side into $k$ parts and continue the function at
+energy 3 by reflection on the small triangles. Its negative
+centre joins the next one through the middle of every common
+edge. All the centres therefore give just one domain. The caps
+join precisely around each vertex of the subdivision. The count
+is $1+(k+1)(k+2)/2$.
+
+At energies $k^2$ for $2\le k\le6$ the only pair is $(k,0)$.
+On a small triangle a real combination amounts to choosing a
+line through zero in the deltoid of Section 4. The two open
+half-planes each cut out one connected region, since the radius
+is single valued in the polar angle. On an edge the boundary
+argument runs monotonically through $2\pi/3$. Thus a given
+strict sign crosses a common edge precisely when it occurs at
+one of the endpoints. At a zero endpoint the opposite endpoint
+settles the question.
+
+For each sign form a graph with one vertex per small triangle
+and join across the indicated edges. A path in the open
+triangle can avoid subdivision vertices, so the two graph
+counts add to the nodal count. Here are the maxima over the
+real eigenspaces.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$k$&2&3&4&5&6\\
+Maximum&4&7&10&14&19\\
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce the small graph, use lattice points $(i,j)$ with
+$0\le j\le i\le k$ and split the unit squares along their rising
+diagonals. The cusp colour is $i+j$ modulo three, up to reversal.
+Take the sign of $\cos(2\pi(i+j)/3-l\pi/6)$ for $0\le l<6$.
+These six directions give the three lines through cusps and
+one in each intervening interval, up to overall sign. The
+routine \texttt{plane.glue} uses residues modulo twelve. Odd
+extension doubles the count from an ND half, so half the
+corresponding maximum, rounded down, bounds its count.
+
+\paragraph{A multiple zero.}
+At ND energy 49 there are two pairs, $(5,3)$ and $(7,0)$.
+On the edge $v=0$ the odd Taylor coefficients before the extra
+sine division are, apart from common degree factors, the moments
+$\sum_{\sigma}(\sigma(3w))_1^j$ over distinct permutations.
+In order $j=1,3,5,7,9$ the two rows are
+\[
+\begin{array}{rrrrr}
+0&1716&420420&86522436&16493102340\\
+0&2058&504210&103766418&20580339570
+\end{array}
+\]
+With coefficients $(343,-286)$ the first four odd moments vanish.
+The ninth is $-228843014400$, so the trace has a zero of order nine.
+
+\paragraph{The right triangle.}
+For $q=0$ the factorization in Section 4 works for every
+positive integer $p=k$. In the difference the successive rows
+have $k,k-2,\ldots$ regions down to the last positive term.
+For the sum they have $k+1,k-1,\ldots$ down to the last
+positive term. Thus the difference gives $\lfloor(k+1)^2/4\rfloor$
+and the sum gives $\lfloor(k+2)^2/4\rfloor$.
+For the sum with $k=2m$ this recovers the $(m+1)^2$ domains
+counted by Band, Bersudsky and Fajman \cite[Eq.~(3.31)]{BBF}.
+
+The same change of coordinates works for several boundary
+conditions. Aronovitch, Band, Fajman and Gnutzmann
+\cite[Section 2.1]{ABFG} describe the odd Dirichlet case.
+Use the fold of Band, Bersudsky and Fajman
+\cite[Definition 2.3]{BBF}. On $x+y<\pi$ take $(x+y,x-y)$
+as new coordinates. The energy is halved. The cut $x+y=\pi$
+becomes a leg, with a Dirichlet condition for an odd reflection
+and a Neumann condition for an even one. Reading
+the two children in odd and even order gives
+\[
+\begin{array}{c|cccc}
+ \text{Parent}&\mathrm{DDN}&\mathrm{NND}&\mathrm{DDD}&\mathrm{NNN}\\ \hline
+ \text{Odd}&\mathrm{DND}&\mathrm{DDN}&\mathrm{DDD}&\mathrm{DNN}\\
+ \text{Even}&\mathrm{NND}&\mathrm{DNN}&\mathrm{DND}&\mathrm{NNN}
+\end{array}
+\]
+where legs may be exchanged. Reflection acts by $(-1)^E$
+for a symmetric diagonal and its negative for an alternating
+one, by substitution in the square products. Double the two
+child spectra before taking their multiset union. An odd
+function doubles its child's count. An even one doubles it
+and subtracts one per child domain with nonzero trace on the
+cut. For instance, if a sharp DDN mode is odd, write $a,b$
+for the numbers of lower odd and even child states. Neumann
+relaxation gives $b\ge a$, while $1+a+b\le2(a+1)$ and the
+left side is even. Hence $b=a+1$ and the DND child is sharp.
+
+\paragraph{Disclosure.} Generative artificial intelligence was used in the development, implementation, and prototyping of code, but not in the ideas behind the application of the code.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{3pt}
+\item[]\textit{Where an arXiv version is listed, numbered references follow that version.}
+\bibitem{ABFG} A. Aronovitch, R. Band, D. Fajman and S. Gnutzmann,
+Nodal domains of a non-separable problem---the right-angled
+isosceles triangle, \emph{J. Phys. A: Math. Theor.} \textbf{45} (2012), 085209.
+\doi{10.1088/1751-8113/45/8/085209}. \arxiv{1110.1521v1}.
+\bibitem{BBF} R. Band, M. Bersudsky and D. Fajman,
+Courant-sharp eigenvalues of Neumann 2-rep-tiles,
+\emph{Lett. Math. Phys.} \textbf{107} (2017), 821--859.
+\doi{10.1007/s11005-016-0926-7}. \arxiv{1507.03410v3}.
+\bibitem{Ber} P. H. B\'erard, Spectres et groupes cristallographiques I.
+Domaines euclidiens, \emph{Invent. Math.} \textbf{58} (1980), 179--199.
+\doi{10.1007/BF01403168}.
+\bibitem{BH} P. B\'erard and B. Helffer, Courant-sharp eigenvalues for
+the equilateral torus, and for the equilateral triangle,
+\emph{Lett. Math. Phys.} \textbf{106} (2016), 1729--1789.
+\doi{10.1007/s11005-016-0819-9}. \arxiv{1503.00117v3}.
+\bibitem{ECP} P. B\'erard and B. Helffer, On Courant's nodal
+domain property for linear combinations of eigenfunctions,
+Part I, \emph{Doc. Math.} \textbf{23} (2018), 1561--1585.
+\doi{10.4171/DM/652}. \arxiv{1705.03731v5}.
+\bibitem{ECPtwo} P. B\'erard and B. Helffer, On Courant's nodal
+domain property for linear combinations of eigenfunctions,
+Part II, in \emph{Schr\"odinger Operators, Spectral Analysis and Number Theory},
+Springer Proc. Math. Stat. \textbf{348} (2021), 47--88.
+\doi{10.1007/978-3-030-68490-7\_4}. \arxiv{1803.00449v3}.
+\end{thebibliography}
+\end{document}
